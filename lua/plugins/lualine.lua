@@ -54,10 +54,9 @@ function M.config()
         },
         sections = {
             lualine_a = { "mode" },
-            lualine_b = { "branch" },
-            lualine_c = { diff },
-            lualine_w = { diagnostics },
-            lualine_x = { filetype },
+            lualine_b = { "filename" },
+            lualine_c = { diagnostics },
+            lualine_x = { "branch", diff },
             lualine_y = { location },
             lualine_z = { "progress" },
         },
