@@ -1,31 +1,34 @@
-return {
+local M = {
 	"stevearc/conform.nvim",
+    commit = "619363c30309d29ffa631e67c8183f2a72caa373",
 	opts = {},
-	config = function()
-		require("conform").setup({
-			format_on_save = {
-				timeout_ms = 5000,
-				lsp_format = "fallback",
-			},
-			formatters_by_ft = {
-				c = { "clang-format" },
-				cpp = { "clang-format" },
-				lua = { "stylua" },
-				go = { "gofmt" },
-				odin = { "odinfmt" },
-				javascript = { "prettier" },
-				typescript = { "prettier" },
-				elixir = { "mix" },
-			},
-			formatters = {
-				["clang-format"] = {
-					prepend_args = { "-style=file", "-fallback-style=LLVM" },
-				},
-			},
-		})
-
-		vim.keymap.set("n", "<leader>fp", function()
-			require("conform").format({ bufnr = 0 })
-		end)
-	end,
 }
+
+function M.config()
+	require("conform").setup({
+		-- format_on_save = {
+		-- 	timeout_ms = 5000,
+		-- 	lsp_format = "fallback",
+		-- },
+		formatters_by_ft = {
+			c = { "clang-format" },
+			cpp = { "clang-format" },
+			rust = { "rustfmt" },
+			lua = { "stylua" },
+		},
+		formatters = {
+			["clang-format"] = {
+				prepend_args = { "-style=file", "-fallback-style=LLVM" },
+			},
+		},
+		default_format_opts = {
+			lsp_format = "fallback",
+		},
+	})
+
+	vim.keymap.set({ "n", "v" }, "<leader>fp", function()
+		require("conform").format({ bufnr = 0 })
+	end, { desc = "conform: format current buffer", silent = false })
+end
+
+return M

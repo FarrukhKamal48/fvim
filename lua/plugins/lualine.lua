@@ -1,49 +1,21 @@
 local M = {
 	"nvim-lualine/lualine.nvim",
+    commit = "221ce6b2d999187044529f49da6554a92f740a96",
 	dependencies = {
 		{
 			"nvim-tree/nvim-web-devicons",
 		},
-		{
-			"folke/trouble.nvim",
-		},
-        -- {
-        -- 	"SmiteshP/nvim-navic",
-        -- 	dependencies = { "neovim/nvim-lspconfig" },
-        -- },
 		-- {
-		-- 	"Bekaboo/dropbar.nvim",
+		-- 	"folke/trouble.nvim",
+		-- },
+		-- {
+		-- 	"SmiteshP/nvim-navic",
+		-- 	dependencies = { "neovim/nvim-lspconfig" },
 		-- },
 	},
 }
 
 function M.config()
-	-- require("dropbar").setup({
-	-- 	bar = {
-	-- 		update_events = {
-	-- 			win = {
-	-- 				"CursorMoved",
-	-- 				"WinEnter",
-	-- 				"WinResized",
-	-- 			},
-	-- 		},
-	-- 	},
-	-- 	menu = {
-	-- 		preview = false,
-	-- 		scrollbar = false,
-	-- 		-- Disable drop-down menus entirely
-	-- 		keymaps = {
-	-- 			close = { "<Esc>", "<CR>" },
-	-- 			toggle_preview = {},
-	-- 			click = {},
-	-- 			choose = {},
-	-- 		},
-	-- 		win_configs = {
-	-- 			border = "none", -- Remove menu borders
-	-- 		},
-	-- 	},
-	-- })
-
 	-- require("nvim-navic").setup({
 	-- 	icons = {
 	-- 		File = "󰈙 ",
@@ -91,27 +63,64 @@ function M.config()
 	-- })
 	--
 	-- vim.api.nvim_create_autocmd("BufWinEnter", {
-	-- 	group = vim.api.nvim_create_augroup('infidel/winbar', { clear = true }),
-	-- 	desc = "Attach winbar",
+	-- 	group = vim.api.nvim_create_augroup("infidel/winbar", { clear = true }),
+	-- 	desc = "nvim-navic attach winbar",
 	-- 	callback = function(args)
 	-- 		if
 	-- 			not vim.api.nvim_win_get_config(0).zindex -- Not a floating window
 	-- 			and vim.bo[args.buf].buftype == "" -- Normal buffer
 	-- 			and vim.api.nvim_buf_get_name(args.buf) ~= "" -- Has a file name
-	-- 			and not vim.wo[0].diff -- Not in diff mode
 	-- 		then
 	-- 			vim.wo.winbar = " %{%v:lua.require'nvim-navic'.get_location()%}"
 	-- 		end
 	-- 	end,
 	-- })
 
+	-- vim.api.nvim_create_autocmd(
+	-- 	{
+	-- 		"BufWinEnter",
+	-- 		"BufWritePost",
+	-- 		"CursorMoved",
+	-- 		"CursorMovedI",
+	-- 	},
+	-- 	{
+	-- 		group = vim.api.nvim_create_augroup("infidel/winbar", { clear = true }),
+	-- 		desc = "trouble.statusline lsp document symbols attach winbar",
+	-- 		callback = function(args)
+	-- 			if
+	-- 				not vim.api.nvim_win_get_config(0).zindex -- Not a floating window
+	-- 				and vim.bo[args.buf].buftype == "" -- Normal buffer
+	-- 				and vim.api.nvim_buf_get_name(args.buf) ~= "" -- Has a file name
+	-- 			then
+	-- 				local lsp_document_symbols = require("trouble").statusline({
+	-- 					mode = "lsp_document_symbols",
+	-- 					groups = {},
+	-- 					title = false,
+	-- 					filter = { range = true },
+	-- 					format = "{kind_icon}{symbol.name:Normal}",
+	-- 					-- The following line is needed to fix the background color
+	-- 					-- Set it to the lualine section you want to use
+	-- 					-- hl_group = "lualine_c_normal",
+	-- 				})
+	-- 				vim.wo.winbar = " " .. lsp_document_symbols.get()
+	-- 			end
+	-- 		end,
+	-- 	}
+	-- )
+
 	local left_half = ""
 	local right_half = ""
 
 	local mode = {
 		"mode",
-		padding = { left = 0, right = 1 },
-		separator = { left = left_half, right = "" },
+		fmt = function(str)
+			return string.sub(str, 1, 3)
+		end,
+		padding = 0,
+		separator = {
+            left = left_half,
+            right = right_half
+        },
 	}
 
 	local filename = {
@@ -133,7 +142,7 @@ function M.config()
 
 	local diagnostics = {
 		"diagnostics",
-		sources = { "nvim_workspace_diagnostic" },
+		sources = { "nvim_diagnostic" },
 		sections = { "error", "warn" },
 		symbols = { error = " ", warn = " " },
 		colored = true,
@@ -148,8 +157,8 @@ function M.config()
 
 	local progress = {
 		"progress",
-		padding = { left = 1, right = 0 },
-		separator = { left = "", right = right_half },
+		padding = 0,
+		separator = { left = left_half, right = right_half },
 	}
 
 	local function first_to_second_buf_dist(center_bufnr, target_bufnr, buffers)
@@ -257,24 +266,8 @@ function M.config()
 
 	local branch = {
 		"branch",
-		padding = { left = 1, right = 0 },
-		separator = { left = "", right = right_half },
-	}
-
-	local trouble = require("trouble")
-	local symbols = trouble.statusline({
-		mode = "lsp_document_symbols",
-		groups = {},
-		title = false,
-		filter = { range = true },
-		format = "{kind_icon}{symbol.name:Normal}",
-		-- The following line is needed to fix the background color
-		-- Set it to the lualine section you want to use
-		-- hl_group = "lualine_c_normal",
-	})
-	local breadcrumbs = {
-		symbols.get,
-		-- cond = symbols.has,
+		padding = { left = 0, right = 0 },
+		separator = { left = left_half, right = right_half },
 	}
 
 	require("lualine").setup({
@@ -320,11 +313,8 @@ function M.config()
 			lualine_c = {},
 			lualine_x = {},
 			lualine_y = { diffs },
-			lualine_z = { branch },
+            lualine_z = { branch },
 		},
-        winbar = {
-            lualine_c = { breadcrumbs },
-        }
 	})
 end
 
