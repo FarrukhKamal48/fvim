@@ -32,12 +32,15 @@ function M.config()
 		autopairs = {
 			enable = true,
 		},
+        indent = {
+            enable = true,
+        },
 		incremental_selection = {
 			enable = true,
 			keymaps = {
 				init_selection = "<Enter>",
 				node_incremental = "<Enter>",
-				scope_incremental = false,
+				scope_incremental = "<S-<Enter>>",
 				node_decremental = "<Backspace>",
 			},
 		},
@@ -82,6 +85,12 @@ function M.config()
 	})
 
 	-- textobject selections (va* or vi*)
+    --
+    -- TODO
+    -- - a and i selections for scope (currently by snacks.scope)
+    -- - jump to top and bottom of current scope (currently by snacks.scope)
+    -- - incremental selection of arguments (like mini.ai)
+
 	vim.keymap.set({ "x", "o" }, "aa", function()
 		require("nvim-treesitter-textobjects.select").select_textobject("@parameter.outer", "textobjects")
 	end)
@@ -124,12 +133,12 @@ function M.config()
 		require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
 	end)
 
-	-- vim.keymap.set({ "x", "o" }, "az", function()
-	-- 	require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
-	-- end)
-	-- vim.keymap.set({ "x", "o" }, "iz", function()
-	-- 	require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
-	-- end)
+	vim.keymap.set({ "x", "o" }, "az", function()
+		require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
+	end)
+	vim.keymap.set({ "x", "o" }, "iz", function()
+		require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
+	end)
 
 	-- swapping
 	vim.keymap.set("n", "<leader>na", function()

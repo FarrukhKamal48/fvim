@@ -1,6 +1,6 @@
 local M = {
 	"nvim-mini/mini.nvim",
-    commit = "9459d7f41ae77d909579dab0aea2bdd3210fac9f",
+	commit = "9459d7f41ae77d909579dab0aea2bdd3210fac9f",
 	version = false,
 }
 
@@ -228,13 +228,17 @@ local function mini_move_setup()
 	})
 end
 
+local function mini_ai_setup()
+	require("mini.ai").setup()
+end
+
 function M.config()
 	mini_files_setup()
 	mini_jump_setup()
-    mini_move_setup()
+	mini_move_setup()
+	-- mini_ai_setup()
 
 	-- TODO: https://nvim-mini.org/mini.nvim/#installation
-	-- mini.ai
 	-- mini.splitjoin
 	-- mini.surround
 	--
