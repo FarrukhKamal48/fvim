@@ -1,6 +1,6 @@
 local M = {
 	"folke/snacks.nvim",
-    commit = "fe7cfe9800a182274d0f868a74b7263b8c0c020b",
+	commit = "fe7cfe9800a182274d0f868a74b7263b8c0c020b",
 	priority = 1000,
 	lazy = false,
 	keys = {
@@ -40,7 +40,7 @@ local M = {
 			},
 		},
 		scope = {
-			enabled = true,
+			enabled = false,
 			keys = {
 				---@type table<string, snacks.scope.TextObject|{desc?:string}|false>
 				textobject = {
@@ -57,6 +57,8 @@ local M = {
 						treesitter = { blocks = { enabled = false } },
 						desc = "full scope",
 					},
+                    ii = { },
+                    ai = { },
 				},
 				---@type table<string, snacks.scope.Jump|{desc?:string}|false>
 				jump = {
@@ -76,6 +78,8 @@ local M = {
 						treesitter = { blocks = { enabled = false } },
 						desc = "jump to bottom edge of scope",
 					},
+					["[i"] = { },
+					["]i"] = { },
 				},
 			},
 		},

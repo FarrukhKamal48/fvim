@@ -229,18 +229,105 @@ local function mini_move_setup()
 end
 
 local function mini_ai_setup()
-	require("mini.ai").setup()
+	local spec_treesitter = require("mini.ai").gen_spec.treesitter
+	require("mini.ai").setup({
+		-- Custom textobjects to be used on top of builtin ones.
+		-- For more information with examples see, [`:h MiniAi.config`](../doc/mini-ai.qmd#miniai.config).
+		custom_textobjects = {
+			-- f is default functions call,
+			-- a is default argument,
+			m = spec_treesitter({ a = "@function.outer", i = "@function.inner" }),
+			c = spec_treesitter({ a = "@class.outer", i = "@class.inner" }),
+			i = spec_treesitter({ a = "@conditional.outer", i = "@conditional.inner" }),
+			l = spec_treesitter({ a = "@loop.outer", i = "@loop.inner" }),
+			-- z (scope) is handled by nvim-tresitter-textobjects
+		},
+
+		-- Module mappings. Use `''` (empty string) to disable one.
+		mappings = {
+			-- Main textobject prefixes
+			around = "a",
+			inside = "i",
+
+			-- Next/last variants
+			-- NOTE: This (deliberately) overrides Neovim>=0.12 built-in incremental
+			-- selection mappings. See [`:h MiniAi-default-an-in`](../doc/mini-ai.qmd#miniai-default-an-in) for more details.
+			around_next = "an",
+			inside_next = "in",
+			around_last = "al",
+			inside_last = "il",
+
+			-- Move cursor to corresponding edge of `a` textobject
+			goto_left = "g[",
+			goto_right = "g]",
+		},
+
+		-- Number of lines within which textobject is searched
+		n_lines = 150,
+
+		-- How to search for object (first inside current line, then inside
+		-- neighborhood). One of 'cover', 'cover_or_next', 'cover_or_prev',
+		-- 'cover_or_nearest', 'next', 'previous', 'nearest'.
+		search_method = "cover_or_next",
+
+		-- Whether to disable showing non-error feedback
+		-- This also affects (purely informational) helper messages shown after
+		-- idle time if user input is required.
+		silent = false,
+	})
+end
+
+local function mini_surround_setup()
+	require("mini.surround").setup({
+		-- Custom surroundings to be used on top of builtin ones.
+		-- For more information with examples, see [`:h MiniSurround.config`](../doc/mini-surround.qmd#minisurround.config).
+		custom_surroundings = {},
+
+		-- Duration (in ms) of highlight when calling [`MiniSurround.highlight()`](../doc/mini-surround.qmd#minisurround.highlight)
+		highlight_duration = 500,
+
+		-- Module mappings. Use `''` (empty string) to disable one.
+		mappings = {
+			add = "sa", -- Add surrounding in Normal and Visual modes
+			delete = "sd", -- Delete surrounding
+			find = "sf", -- Find surrounding (to the right)
+			find_left = "sF", -- Find surrounding (to the left)
+			highlight = "sh", -- Highlight surrounding
+			replace = "sr", -- Replace surrounding
+
+			suffix_last = "l", -- Suffix to search with "prev" method
+			suffix_next = "n", -- Suffix to search with "next" method
+		},
+
+		-- Number of lines within which surrounding is searched
+		n_lines = 20,
+
+		-- Whether to respect selection type:
+		-- - Place surroundings on separate lines in linewise mode.
+		-- - Place surroundings on each line in blockwise mode.
+		respect_selection_type = true,
+
+		-- How to search for surrounding (first inside current line, then inside
+		-- neighborhood). One of 'cover', 'cover_or_next', 'cover_or_prev',
+		-- 'cover_or_nearest', 'next', 'prev', 'nearest'. For more details,
+		-- see [`:h MiniSurround.config`](../doc/mini-surround.qmd#minisurround.config).
+		search_method = "cover",
+
+		-- Whether to disable showing non-error feedback
+		-- This also affects (purely informational) helper messages shown after
+		-- idle time if user input is required.
+		silent = false,
+	})
 end
 
 function M.config()
 	mini_files_setup()
 	mini_jump_setup()
 	mini_move_setup()
-	-- mini_ai_setup()
+	mini_ai_setup()
+    mini_surround_setup()
 
 	-- TODO: https://nvim-mini.org/mini.nvim/#installation
-	-- mini.splitjoin
-	-- mini.surround
 	--
 	-- mini.comment
 	-- mini.pairs
