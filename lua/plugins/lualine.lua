@@ -1,6 +1,7 @@
 local M = {
 	"nvim-lualine/lualine.nvim",
     commit = "221ce6b2d999187044529f49da6554a92f740a96",
+    event = { "VimEnter", "InsertEnter", "BufReadPre", "BufAdd", "BufNew", "BufReadPost" },
 	dependencies = {
 		{
 			"nvim-tree/nvim-web-devicons",

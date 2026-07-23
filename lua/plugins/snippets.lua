@@ -3,6 +3,7 @@ local M = {
 	commit = "642b0c595e11608b4c18219e93b88d7637af27bc",
 	-- follow latest release.
 	version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+    lazy = true,
 	-- install jsregexp (optional!).
 	build = "make install_jsregexp",
 

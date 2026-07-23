@@ -41,9 +41,10 @@ function M.config()
 	require("trouble").setup({
 		modes = {
             symbols = {
-                focus = false,
+                focus = true,
                 win = {
                     position = "right",
+                    border = "single",
                     size = 0.30,
                 },
             },
@@ -51,6 +52,7 @@ function M.config()
 				focus = true,
 				win = {
 					position = "bottom",
+                    border = "single",
 					size = 0.30,
 				},
 			},
@@ -58,6 +60,7 @@ function M.config()
 				focus = true,
 				win = {
 					position = "right",
+                    border = "single",
 					size = 0.30,
 				},
 			},

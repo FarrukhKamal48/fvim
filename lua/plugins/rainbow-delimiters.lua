@@ -1,7 +1,7 @@
 local M = {
 	"HiPhish/rainbow-delimiters.nvim",
 	commit = "a798325b7f36acc62741d1029930a7b96d4dd4bf",
-	event = "VimEnter",
+	event = "BufWinEnter",
 }
 
 function M.config()

@@ -1,6 +1,7 @@
 return {
     "ibhagwan/fzf-lua",
     commit = "774150bc05f774af1df614f55d156b3318c6decd",
+    lazy = false,
     cmd = "FzfLua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
 

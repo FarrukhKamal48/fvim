@@ -4,7 +4,7 @@ local M = {
 	priority = 1000,
 	lazy = false,
 	keys = {
-		vim.keymap.set({ "n", "v" }, "<leader>se", function()
+		vim.keymap.set({ "n", "v" }, "<leader>es", function()
 			Snacks.explorer()
 		end, { desc = "snacks: open explorer", silent = false }),
 	},

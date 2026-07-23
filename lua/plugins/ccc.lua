@@ -1,6 +1,7 @@
 local M = {
 	"uga-rosa/ccc.nvim",
     commit = "9d1a256e006decc574789dfc7d628ca11644d4c2",
+    event = "BufReadPost",
 }
 
 function M.config()

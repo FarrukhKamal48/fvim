@@ -1,6 +1,8 @@
 local M = {
 	"nvim-mini/mini.nvim",
 	commit = "9459d7f41ae77d909579dab0aea2bdd3210fac9f",
+	priority = 1000,
+	lazy = false,
 	version = false,
 }
 
@@ -62,7 +64,7 @@ local function mini_files_setup()
 			width_preview = 75,
 		},
 	})
-	keymap({ "n", "v" }, "<leader>me", function()
+	keymap({ "n", "v" }, "<leader>em", function()
 		if not MiniFiles.close() then
 			MiniFiles.open(vim.api.nvim_buf_get_name(0))
 		end
@@ -326,11 +328,6 @@ function M.config()
 	mini_move_setup()
 	mini_ai_setup()
     mini_surround_setup()
-
-	-- TODO: https://nvim-mini.org/mini.nvim/#installation
-	--
-	-- mini.comment
-	-- mini.pairs
 end
 
 return M

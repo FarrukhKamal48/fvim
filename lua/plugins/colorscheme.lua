@@ -1,7 +1,7 @@
 local M = {
 	"catppuccin/nvim",
     commit = "e068ab5f8261f23f6f71ffd8791ae40315b77b9c",
-	priority = 1000,
+	priority = 1001,
 	lazy = false,
 	name = "catppuccin",
 }

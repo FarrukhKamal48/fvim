@@ -1,53 +1,23 @@
 vim.api.nvim_create_augroup("DapGroup", { clear = true })
 
-local function navigate(args)
-	local buffer = args.buf
-
-	local wid = nil
-	local win_ids = vim.api.nvim_list_wins() -- Get all window IDs
-	for _, win_id in ipairs(win_ids) do
-		local win_bufnr = vim.api.nvim_win_get_buf(win_id)
-		if win_bufnr == buffer then
-			wid = win_id
-		end
-	end
-
-	if wid == nil then
-		return
-	end
-
-	vim.schedule(function()
-		if vim.api.nvim_win_is_valid(wid) then
-			vim.api.nvim_set_current_win(wid)
-		end
-	end)
-end
-
-local function create_nav_options(name)
-	return {
-		group = "DapGroup",
-		pattern = string.format("*%s*", name),
-		callback = navigate,
-	}
-end
-
 return {
 	{
 		"mfussenegger/nvim-dap",
-        commit = "9e848e09a697ee95302a3ef2dd43fd6eb709e570",
-		lazy = false,
+		commit = "9e848e09a697ee95302a3ef2dd43fd6eb709e570",
+        event = "BufReadPost",
+		-- lazy = false,
 		config = function()
 			local dap = require("dap")
 			dap.set_log_level("DEBUG")
 
 			vim.keymap.set("n", "<leader>dy", dap.continue, { desc = "DAP: Continue" })
 			vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "DAP: Toggle Breakpoint" })
-            vim.keymap.set("n", "<leader>dc", dap.clear_breakpoints, { desc = "DAP: Clear All Breakpoints" })
+			vim.keymap.set("n", "<leader>dc", dap.clear_breakpoints, { desc = "DAP: Clear All Breakpoints" })
 			vim.keymap.set("n", "<leader>dB", function()
 				dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
 			end, { desc = "DAP: Set Conditional Breakpoint" })
 
-            -- temporary debugging keys
+			-- temporary debugging keys
 			dap.listeners.after.event_initialized["my_keymaps"] = function()
 				vim.keymap.set("n", "<leader>dt", dap.terminate, { desc = "DAP: Terminate Session" })
 				vim.keymap.set("n", "<leader>du", dap.step_over, { desc = "DAP: Step Over" })
@@ -76,7 +46,8 @@ return {
 
 	{
 		"igorlfs/nvim-dap-view",
-        commit = "440ec66c2b26470ec97cd4d6667cdd4b51cbc7cb",
+		commit = "440ec66c2b26470ec97cd4d6667cdd4b51cbc7cb",
+        event = "BufReadPost",
 		dependencies = { "mfussenegger/nvim-dap" },
 		config = function()
 			local dap = require("dap")
@@ -198,7 +169,8 @@ return {
 
 	{
 		"jay-babu/mason-nvim-dap.nvim",
-        commit = "9a10e096703966335bd5c46c8c875d5b0690dade",
+		commit = "9a10e096703966335bd5c46c8c875d5b0690dade",
+		event = "VeryLazy",
 		dependencies = {
 			"williamboman/mason.nvim",
 			"mfussenegger/nvim-dap",

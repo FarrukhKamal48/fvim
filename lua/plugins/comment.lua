@@ -1,6 +1,7 @@
 local M = {
 	"numToStr/Comment.nvim",
 	commit = "e30b7f2008e52442154b66f7c519bfd2f1e32acb",
+    event = {"BufRead", "BufNewFile"},
 	dependencies = {
 		{
 			"JoosepAlviste/nvim-ts-context-commentstring",
@@ -55,20 +56,6 @@ function M.config()
 		post_hook = nil,
 	})
 
-	-- local keymap = vim.keymap.set
-	--
-	-- keymap(
-	-- 	"n",
-	-- 	"<leader>c",
-	-- 	"<cmd>lua require('Comment.api').toggle.linewise.current()<CR>",
-	-- 	{ desc = "Comment: toggle comment", silent = false }
-	-- )
-	-- keymap(
-	-- 	"x",
-	-- 	"<leader>c",
-	-- 	"<esc><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>",
-	-- 	{ desc = "Comment: toggle comment", silent = false }
-	-- )
 end
 
 return M
