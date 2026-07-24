@@ -1,7 +1,7 @@
 local M = {
 	"neovim/nvim-lspconfig",
     commit = "d224a1920728ba129880efc700d4a0180ac4ecbb",
-    lazy = true,
+    event = "VeryLazy",
 	dependencies = {
         { "williamboman/mason.nvim", commit = "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d", },
         { "williamboman/mason-lspconfig.nvim", commit = "47059d71b42d74b0a1e9f61c1d99d301039c3b5b", },

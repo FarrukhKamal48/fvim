@@ -40,7 +40,7 @@ local M = {
 			},
 		},
 		scope = {
-			enabled = false,
+			enabled = true,
 			keys = {
 				---@type table<string, snacks.scope.TextObject|{desc?:string}|false>
 				textobject = {

@@ -88,85 +88,6 @@ return {
 		end,
 	},
 
-	-- {
-	-- 	"rcarriga/nvim-dap-ui",
-	-- 	dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
-	-- 	config = function()
-	-- 		local dap = require("dap")
-	-- 		local dapui = require("dapui")
-	--
-	-- 		vim.api.nvim_create_autocmd("BufEnter", {
-	-- 			group = "DapGroup",
-	-- 			pattern = "*dap-repl*",
-	-- 			callback = function()
-	-- 				vim.wo.wrap = true
-	-- 			end,
-	-- 		})
-	--
-	-- 		vim.api.nvim_create_autocmd("BufWinEnter", create_nav_options("dap-repl"))
-	-- 		vim.api.nvim_create_autocmd("BufWinEnter", create_nav_options("DAP Watches"))
-	--
-	-- 		dapui.setup({
-	-- 			expand_lines = true,
-	-- 			icons = { expanded = "", collapsed = "", circular = "" },
-	-- 			mappings = {
-	-- 				-- Use a table to apply multiple mappings
-	-- 				expand = { "<CR>", "<2-LeftMouse>" },
-	-- 				open = "o",
-	-- 				remove = "d",
-	-- 				edit = "e",
-	-- 				repl = "r",
-	-- 				toggle = "t",
-	-- 			},
-	-- 			layouts = {
-	-- 				{
-	-- 					elements = {
-	-- 						{ id = "scopes", size = 0.33 },
-	-- 						{ id = "breakpoints", size = 0.17 },
-	-- 						{ id = "stacks", size = 0.25 },
-	-- 						{ id = "watches", size = 0.25 },
-	-- 					},
-	-- 					size = 0.33,
-	-- 					position = "right",
-	-- 				},
-	-- 				{
-	-- 					elements = {
-	-- 						{ id = "repl", size = 0.45 },
-	-- 						{ id = "console", size = 0.55 },
-	-- 					},
-	-- 					size = 0.27,
-	-- 					position = "bottom",
-	-- 				},
-	-- 			},
-	-- 			floating = {
-	-- 				max_height = 0.9,
-	-- 				max_width = 0.5, -- Floats will be treated as percentage of your screen.
-	-- 				border = vim.g.border_chars, -- Border style. Can be 'single', 'double' or 'rounded'
-	-- 				mappings = {
-	-- 					close = { "q", "<Esc>" },
-	-- 				},
-	-- 			},
-	-- 		})
-	--
-	-- 		vim.keymap.set("n", "<leader>du", function()
-	-- 			dapui.toggle()
-	-- 		end, { desc = "toggle debug ui", silent = false })
-	--
-	-- 		dap.listeners.before.event_terminated.dapui_config = function()
-	-- 			dapui.close()
-	-- 		end
-	-- 		dap.listeners.before.event_exited.dapui_config = function()
-	-- 			dapui.close()
-	-- 		end
-	--
-	-- 		dap.listeners.after.event_output.dapui_config = function(_, body)
-	-- 			if body.category == "console" then
-	-- 				dapui.eval(body.output) -- Sends stdout/stderr to Console
-	-- 			end
-	-- 		end
-	-- 	end,
-	-- },
-
 	{
 		"jay-babu/mason-nvim-dap.nvim",
 		commit = "9a10e096703966335bd5c46c8c875d5b0690dade",
@@ -174,7 +95,6 @@ return {
 		dependencies = {
 			"williamboman/mason.nvim",
 			"mfussenegger/nvim-dap",
-			"neovim/nvim-lspconfig",
 		},
 		config = function()
 			require("mason-nvim-dap").setup({

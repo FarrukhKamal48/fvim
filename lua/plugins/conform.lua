@@ -1,7 +1,7 @@
 local M = {
 	"stevearc/conform.nvim",
     commit = "619363c30309d29ffa631e67c8183f2a72caa373",
-    event = "BufReadPre",
+    event = "BufReadPost",
 	opts = {},
 }
 
