@@ -43,7 +43,7 @@ local function mini_files_setup()
 		-- General options
 		options = {
 			-- Whether to delete permanently or move into module-specific trash
-			permanent_delete = true,
+			permanent_delete = false,
 			-- Whether to use for editing directories
 			use_as_default_explorer = true,
 			-- Timeout for synchronous LSP integration requests

@@ -20,9 +20,9 @@ local M = {
 		},
 
 		explorer = {
-			enabled = true,
+			enabled = false,
 			auto_close = true,
-			replace_netrw = true,
+			-- replace_netrw = true,
 			trash = true,
 			git_status = true,
 			diagnostics = true,
@@ -30,9 +30,9 @@ local M = {
 		picker = {
 			sources = {
 				explorer = {
-					enabled = true,
+					enabled = false,
 					auto_close = true,
-					replace_netrw = true,
+					-- replace_netrw = true,
 					trash = true,
 					git_status = true,
 					diagnostics = true,
