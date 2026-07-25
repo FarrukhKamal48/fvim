@@ -62,21 +62,21 @@ keymap("t", "<Esc>", [[<C-\><C-n>]], { desc = "exit terminal mode", silent = fal
 
 -- toggle line wrap
 keymap({ "n", "v", "x" }, "[w", function()
-	vim.opt.wrap = not vim.opt.wrap:get()
-	vim.notify("vim.opt.wrap: " .. tostring(vim.opt.wrap:get()), vim.log.levels.INFO, {
-		id = "vim.opt.wrap",
-		title = "Line Wrap",
+    vim.opt.wrap = not vim.opt.wrap:get()
+    vim.notify("vim.opt.wrap: " .. tostring(vim.opt.wrap:get()), vim.log.levels.INFO, {
+        id = "vim.opt.wrap",
+        title = "Line Wrap",
         timeout = 1000
-	})
+    })
 end, { desc = "toggle wrap lines", silent = false })
 
 keymap({ "n", "v", "x" }, "]w", function()
-	vim.fn.chdir(vim.fn.expand("%:p:h"))
-	vim.notify("cd " .. vim.fn.getcwd(), vim.log.levels.INFO, {
-		id = "vim.fn.chdir",
-		title = "Set CWD",
+    vim.fn.chdir(vim.fn.expand("%:p:h"))
+    vim.notify("cd " .. vim.fn.getcwd(), vim.log.levels.INFO, {
+        id = "vim.fn.chdir",
+        title = "Set CWD",
         timeout = 2000
-	})
+    })
 end, { desc = "set working directory to buffer's directory", silent = false })
 
 

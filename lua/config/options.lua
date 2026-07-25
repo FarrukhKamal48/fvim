@@ -31,7 +31,7 @@ vim.opt.showmode = false
 
 -- Sync clipboard between OS and Neovim.
 vim.schedule(function()
-	vim.opt.clipboard = "unnamedplus"
+    vim.opt.clipboard = "unnamedplus"
 end)
 
 -- Enable break indent
@@ -115,15 +115,15 @@ vim.opt.showcmd = true
 --  Try it with `yap` in normal mode
 --  See `:help vim.highlight.on_yank()`
 vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
-	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
-	callback = function()
-		vim.highlight.on_yank()
-	end,
+    desc = "Highlight when yanking (copying) text",
+    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+    callback = function()
+        vim.highlight.on_yank()
+    end,
 })
 -- highlight search term
 vim.opt.hlsearch = true
 
 if vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
-	vim.fn.chdir(vim.fn.argv(0))
+    vim.fn.chdir(vim.fn.argv(0))
 end
